@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sua Conta Real — Ariane Araújo</title>
+<title>Diagnóstico de Faturamento — Ariane Araújo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -103,8 +103,15 @@
   .convite-wk{margin-top:26px;padding:26px 22px;border-radius:18px;border:1px solid rgba(201,169,106,0.45);background:linear-gradient(165deg,rgba(201,169,106,0.13),rgba(28,23,19,0.5));text-align:center}
   .convite-wk .cw-eyebrow{font-family:'Jost';font-size:11px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:rgba(201,169,106,0.85);margin-bottom:10px}
   .convite-wk .cw-titulo{font-family:'Cormorant Garamond';font-size:25px;font-weight:600;color:var(--champagne-claro);line-height:1.2;margin-bottom:14px}
-  .convite-wk .cw-texto{font-size:14px;font-weight:300;line-height:1.6;color:rgba(244,236,224,0.78);margin-bottom:20px}
+  .convite-wk .cw-texto{font-size:14px;font-weight:300;line-height:1.6;color:rgba(244,236,224,0.78);margin-bottom:14px;text-align:left}
   .convite-wk .cw-texto b{color:var(--champagne-claro);font-weight:500}
+  .convite-wk .cw-universal{font-size:13px;font-weight:300;line-height:1.6;color:rgba(244,236,224,0.65);border-top:1px solid rgba(201,169,106,0.18);padding-top:14px;margin-bottom:20px;text-align:left}
+  .convite-wk .cw-universal b{color:var(--champagne-claro);font-weight:500}
+  .convite-wk .cw-data{display:inline-block;border:1px solid var(--champagne);border-radius:100px;padding:9px 24px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--champagne-claro);background:rgba(26,22,19,0.45);margin-bottom:16px;font-weight:400}
+  .convite-wk .cw-preco{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-bottom:2px}
+  .convite-wk .cw-preco .cwp-lbl{font-size:13px;font-weight:300;color:rgba(244,236,224,0.65)}
+  .convite-wk .cw-preco .cwp-val{font-family:'Cormorant Garamond';font-size:42px;font-weight:600;color:var(--champagne-claro);line-height:1.1}
+  .convite-wk .cw-parcela{font-size:12.5px;font-weight:300;color:rgba(244,236,224,0.6);margin-bottom:20px}
   .convite-wk .cw-btn{display:inline-block;background:var(--champagne);color:var(--tinta);font-family:'Jost';font-size:14.5px;font-weight:500;letter-spacing:0.04em;padding:14px 32px;border-radius:100px;text-decoration:none;transition:all .3s}
   .convite-wk .cw-btn:hover{background:var(--champagne-claro);transform:translateY(-1px)}
   .convite-wk .cw-rodape{font-size:12px;font-weight:300;color:rgba(244,236,224,0.5);margin-top:14px}
@@ -133,9 +140,10 @@
   /* resultado */
   .hero-res{text-align:center;border:1px solid var(--champagne);border-radius:18px;padding:30px 22px;background:linear-gradient(160deg,rgba(201,169,106,0.10),rgba(28,23,19,0.2));margin-bottom:18px}
   .hero-res .lbl{font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--champagne);margin-bottom:6px}
-  .hero-res .big{font-family:'Cormorant Garamond';font-weight:600;font-size:clamp(50px,13vw,76px);line-height:1;color:var(--petala)}
+  .hero-res .big{font-family:'Cormorant Garamond';font-weight:600;font-size:clamp(42px,11vw,64px);line-height:1;color:var(--petala)}
   .hero-res .big span{color:var(--champagne-claro)}
   .hero-res .ctx{font-weight:300;font-size:14px;color:rgba(244,236,224,0.7);margin-top:12px}
+  .hero-res .ctx b{color:var(--champagne-claro);font-weight:500}
 
   .cad3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px}
   .cad{background:rgba(58,51,44,0.4);border:1px solid var(--linha);border-radius:14px;padding:18px 10px;text-align:center}
@@ -146,9 +154,32 @@
   .diagnostico.condu{border-color:var(--alerta);background:rgba(201,138,106,0.10)}
   .diagnostico.alcance{border-color:var(--champagne);background:rgba(201,169,106,0.10)}
   .diagnostico.bom{border-color:var(--verde);background:rgba(143,174,139,0.12)}
-  .diagnostico .dt{font-family:'Cormorant Garamond';font-style:italic;font-size:23px;margin-bottom:10px;color:var(--champagne-claro)}
+  .diagnostico .garg-badge{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(244,236,224,0.55);margin-bottom:4px}
+  .diagnostico .garg-nome{font-family:'Cormorant Garamond';font-weight:600;font-size:34px;line-height:1.1;color:var(--champagne-claro);margin-bottom:14px}
   .diagnostico .dtxt{font-weight:300;font-size:14.5px;color:rgba(244,236,224,0.82);line-height:1.55}
   .diagnostico .dtxt b{color:var(--petala);font-weight:500}
+
+  /* dinheiro escapando */
+  .escape{border:1px solid var(--alerta);border-radius:16px;padding:26px 20px;margin-bottom:18px;background:linear-gradient(160deg,rgba(201,138,106,0.12),rgba(28,23,19,0.25));text-align:center}
+  .escape .esc-tit{font-family:'Cormorant Garamond';font-style:italic;font-size:23px;color:var(--champagne-claro);margin-bottom:12px}
+  .escape .esc-num{font-family:'Cormorant Garamond';font-weight:600;font-size:clamp(40px,10vw,58px);line-height:1;color:var(--petala)}
+  .escape .esc-per{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(244,236,224,0.55);margin-top:6px;margin-bottom:16px}
+  .escape .esc-txt{font-weight:300;font-size:14px;color:rgba(244,236,224,0.82);line-height:1.6;text-align:left}
+  .escape .esc-txt b{color:var(--champagne-claro);font-weight:500}
+  .escape .esc-ano{font-size:13px;font-weight:300;color:rgba(244,236,224,0.6);margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,138,106,0.25)}
+  .escape .esc-ano b{color:var(--alerta);font-weight:500}
+
+  /* leitura dos indicadores */
+  .ind-row{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid rgba(201,169,106,0.1)}
+  .ind-row:last-child{border-bottom:none}
+  .ind-dot{font-size:13px;line-height:1.7;flex-shrink:0}
+  .ind-corpo{flex:1}
+  .ind-nome{font-size:14px;font-weight:400;color:var(--petala);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .ind-status{font-size:12px;font-weight:400}
+  .ind-status.s-red{color:var(--alerta)}
+  .ind-status.s-yel{color:var(--champagne-claro)}
+  .ind-status.s-grn{color:var(--verde)}
+  .ind-exp{font-size:12.5px;font-weight:300;color:rgba(244,236,224,0.6);line-height:1.5;margin-top:3px}
 
   /* conversão por serviço */
   .vaza-serv{margin-top:16px;padding-top:16px;border-top:1px solid rgba(201,169,106,0.18)}
@@ -163,6 +194,7 @@
   .saidas{background:rgba(28,23,19,0.5);border:1px solid var(--linha);border-radius:16px;padding:22px 20px;margin-bottom:18px}
   .saidas-tit{font-family:'Cormorant Garamond';font-style:italic;font-size:23px;color:var(--champagne-claro);margin-bottom:4px}
   .saidas-sub{font-size:13px;font-weight:300;color:rgba(244,236,224,0.6);margin-bottom:18px}
+  .saidas-sub b{color:var(--champagne-claro);font-weight:500}
   .saida-item{padding:16px 0;border-top:1px solid rgba(201,169,106,0.12)}
   .saida-item:first-of-type{border-top:none;padding-top:4px}
   .saida-item.destaque{margin-top:6px;padding:18px;border:1px solid var(--champagne);border-radius:14px;background:linear-gradient(160deg,rgba(201,169,106,0.12),rgba(28,23,19,0.15))}
@@ -201,6 +233,20 @@
   .ds-row .dsn{color:var(--petala)}
   .ds-row .dsv{color:var(--champagne)}
 
+  /* o que isso te impede de conquistar */
+  .conq-lista{list-style:none;margin-top:14px}
+  .conq-lista li{position:relative;padding-left:26px;margin-bottom:11px;font-weight:300;font-size:14.5px;color:rgba(244,236,224,0.82);line-height:1.5}
+  .conq-lista li::before{content:'—';position:absolute;left:0;top:0;color:var(--champagne)}
+
+  /* segmentação: objetivo */
+  .obj-pick{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .obj-op{background:rgba(255,255,255,0.02);border:1px solid rgba(201,169,106,0.3);color:rgba(244,236,224,0.78);font-family:'Jost';font-size:14px;font-weight:300;line-height:1.4;padding:13px 16px;border-radius:12px;cursor:pointer;transition:all .25s;text-align:left;display:flex;align-items:center;gap:11px}
+  .obj-op .ring{width:17px;height:17px;border-radius:50%;border:1px solid rgba(201,169,106,0.5);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .25s}
+  .obj-op .ring::after{content:'';width:9px;height:9px;border-radius:50%;background:transparent;transition:all .25s}
+  .obj-op.on{border-color:var(--champagne);background:rgba(201,169,106,0.12);color:var(--champagne-claro);font-weight:400}
+  .obj-op.on .ring{border-color:var(--champagne)}
+  .obj-op.on .ring::after{background:var(--champagne)}
+
   /* tela de boas-vindas */
   .boas-vindas h1{margin-bottom:6px}
   .bv-card{background:rgba(28,23,19,0.6);border:1px solid var(--linha);border-radius:18px;padding:28px 24px;margin-top:22px;backdrop-filter:blur(6px)}
@@ -212,17 +258,14 @@
   .bv-list li::before{content:'✓';position:absolute;left:0;top:0;color:var(--champagne);font-size:15px}
   .bv-aviso{border-left:2px solid var(--champagne);padding:4px 0 4px 18px;margin:18px 0}
   .bv-aviso .l1{font-family:'Cormorant Garamond';font-style:italic;font-size:20px;color:var(--champagne-claro);line-height:1.35}
-  .bv-workshop{background:linear-gradient(160deg,rgba(201,169,106,0.12),rgba(28,23,19,0.2));border:1px solid var(--champagne);border-radius:16px;padding:24px 22px;margin-top:20px;text-align:center}
-  .bv-workshop .data{font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--champagne);margin-bottom:8px}
-  .bv-workshop .wt{font-family:'Cormorant Garamond';font-size:25px;font-weight:500;line-height:1.25;margin-bottom:12px}
-  .bv-workshop .wd{font-weight:300;font-size:14px;color:rgba(244,236,224,0.72);margin-bottom:18px}
-  .bv-link{display:inline-block;background:var(--champagne);color:var(--tinta);font-family:'Jost';font-size:14px;font-weight:500;letter-spacing:0.04em;padding:13px 30px;border-radius:100px;text-decoration:none;transition:all .3s}
-  .bv-link:hover{background:var(--champagne-claro);transform:translateY(-1px)}
-  .w-preco{margin:0 0 4px;display:flex;align-items:baseline;justify-content:center;gap:7px}
-  .w-preco .wp-lbl{font-size:12px;font-weight:300;color:rgba(244,236,224,0.6)}
-  .w-preco .wp-val{font-family:'Cormorant Garamond';font-size:30px;font-weight:600;color:var(--champagne-claro)}
-  .w-parcela{font-size:12.5px;font-weight:300;color:rgba(244,236,224,0.6);text-align:center;margin:0 0 16px}
-  .bv-fechamento{font-family:'Cormorant Garamond';font-style:italic;font-size:19px;color:var(--champagne-claro);text-align:center;margin:26px 0 8px}
+  .bv-meta{text-align:center;font-size:12px;font-weight:300;letter-spacing:0.04em;color:rgba(244,236,224,0.5);margin-top:14px}
+
+  /* overlay de análise */
+  .analise-overlay{position:fixed;inset:0;background:rgba(26,22,19,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;z-index:50;opacity:0;pointer-events:none;transition:opacity .4s}
+  .analise-overlay.on{opacity:1;pointer-events:all}
+  .an-spin{width:46px;height:46px;border-radius:50%;border:2px solid rgba(201,169,106,0.2);border-top-color:var(--champagne);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .an-txt{font-family:'Cormorant Garamond';font-style:italic;font-size:21px;color:var(--champagne-claro);text-align:center;padding:0 30px;min-height:30px}
 
   .assinatura{text-align:center;margin-top:40px;font-family:'Cormorant Garamond';font-style:italic;font-size:18px;color:rgba(201,169,106,0.65)}
   .reset{display:block;margin:18px auto 0;background:none;border:none;color:rgba(244,236,224,0.35);font-size:12px;text-decoration:underline;cursor:pointer}
@@ -244,62 +287,43 @@
     <div class="passo-dot on" id="dot1"><div class="bola">1</div><div class="lbl">Seus serviços</div></div>
     <div class="passo-dot" id="dot2"><div class="bola">2</div><div class="lbl">Seu mês real</div></div>
     <div class="passo-dot" id="dot3"><div class="bola">3</div><div class="lbl">Sua meta</div></div>
-    <div class="passo-dot" id="dot4"><div class="bola">4</div><div class="lbl">Sua verdade</div></div>
+    <div class="passo-dot" id="dot4"><div class="bola">4</div><div class="lbl">Diagnóstico</div></div>
   </div>
 
   <!-- ===== TELA 0: BOAS-VINDAS ===== -->
   <div class="tela ativa boas-vindas" id="tela0">
-    <h1>Antes de <em>começar</em></h1>
-    <p class="intro-txt" style="margin-top:14px">Essa calculadora vai te mostrar exatamente o que está travando o seu faturamento hoje.</p>
+    <h1>O próximo nível do seu <em>faturamento</em> começa com clareza</h1>
+    <p class="intro-txt" style="margin-top:14px">Você já domina a técnica. Já entrega com qualidade. E mesmo assim, o faturamento ainda não acompanha o seu nível — e a agenda não tem a previsibilidade que você gostaria.</p>
 
     <div class="bv-card">
-      <p style="margin-bottom:14px"><b>Em poucos minutos você vai descobrir:</b></p>
+      <p>Se você sente que trabalha muito e cresce menos do que merece, isso quase nunca é falta de esforço. É falta de clareza sobre <b>onde o seu crescimento está represado</b>.</p>
+      <p style="margin-bottom:10px"><b>Em poucos minutos, esse diagnóstico vai te mostrar:</b></p>
       <ul class="bv-list">
-        <li>se faltam clientes chegando até você</li>
-        <li>se o problema está em fechar as conversas</li>
-        <li>de qual serviço vem mais gente, e de qual escapa mais</li>
-        <li>e o que falta pra atingir sua meta de faturamento</li>
+        <li>quanto o seu mês atual realmente gera — e quanto poderia gerar</li>
+        <li>qual é o ponto exato que está segurando o seu faturamento</li>
+        <li>quanto dinheiro está escapando por causa dele, todos os meses</li>
+        <li>e os caminhos reais pra chegar na sua meta — sem trabalhar mais horas</li>
       </ul>
 
       <div class="bv-aviso">
-        <div class="l1">Mas existe um detalhe importante.</div>
+        <div class="l1">Não é sobre trabalhar mais. É sobre enxergar o que o esforço, sozinho, não resolve.</div>
       </div>
-      <p>A calculadora te mostra <b>onde</b> está o problema.<br>O caminho pra <b>resolver</b>, a gente percorre junto.</p>
+      <p>Responde com o seu mês real, sem arredondar pra cima. Quanto mais honesto o número, mais precisa é a leitura.</p>
     </div>
 
     <div class="btn-row" style="justify-content:center">
-      <button class="btn" onclick="irWorkshop()">Continuar →</button>
+      <button class="btn" onclick="comecar()">Começar meu diagnóstico →</button>
     </div>
-  </div>
-
-  <!-- ===== TELA W: WORKSHOP ===== -->
-  <div class="tela boas-vindas" id="telaW">
-    <h1>Onde você aprende<br>o <em>como</em></h1>
-    <p class="intro-txt" style="margin-top:14px">A calculadora te mostra o que está travando. Agora o passo que muda o jogo.</p>
-
-    <div class="bv-workshop" style="margin-top:24px">
-      <div class="data">18 de junho · online</div>
-      <div class="wt">Workshop Online</div>
-      <div class="wd">Vou mostrar como atrair mais clientes certos, aumentar seu faturamento e construir um plano de crescimento, sem depender de trabalhar cada vez mais horas. Porque o caminho pra faturar mais quase nunca é trabalhar mais, é atrair os clientes certos e ter um plano claro.</div>
-      <div class="w-preco"><span class="wp-lbl">a partir de</span> <span class="wp-val">R$ 47,90</span></div>
-      <div class="w-parcela">ou 12x de R$ 4,79 no cartão</div>
-      <a class="bv-link" href="https://arianneenaira-creator.github.io/Workshop-/" target="_blank">🎟️ Garantir minha vaga</a>
-    </div>
-
-    <div class="bv-fechamento">Agora sim, vamos descobrir o que está travando o seu faturamento.</div>
-
-    <div class="btn-row" style="justify-content:center">
-      <button class="btn" onclick="comecar()">Abrir a calculadora →</button>
-    </div>
+    <div class="bv-meta">4 passos · menos de 5 minutos · suas respostas ficam só com você</div>
   </div>
 
   <!-- ===== TELA 1: SERVIÇOS (cadastro primeiro) ===== -->
   <div class="tela" id="tela1">
     <h1>Primeiro,<br>o que você <em>oferece</em></h1>
-    <p class="intro-txt">Antes de contar o mês, a gente precisa saber quais serviços são os seus. É por eles que você vai separar a procura depois, e é assim que dá pra ver de onde vem a gente que chega, e de onde ela escapa.</p>
+    <p class="intro-txt">Antes de olhar o mês, a gente precisa saber quais serviços são os seus. É por eles que você vai separar a procura depois — e é assim que dá pra ver de onde vem a gente que chega, e de onde ela escapa.</p>
 
     <div class="card">
-      <div class="eyebrow">Passo 1</div>
+      <div class="eyebrow">Passo 1 de 4</div>
       <h2>Seus <em>serviços</em></h2>
       <p class="sub">Marque o que você faz e cadastre cada serviço com o preço. Pode ser atendimento, ensino, ou os dois. Esses nomes vão aparecer na contagem do próximo passo.</p>
 
@@ -321,20 +345,20 @@
 
   <!-- ===== TELA 2: CONTAGEM POR SEMANA E SERVIÇO ===== -->
   <div class="tela" id="tela2">
-    <h1>Agora,<br>a <em>verdade</em> do mês</h1>
-    <p class="intro-txt">Quase nenhuma maquiadora sabe quantas pessoas falam com ela por mês. E não saber é o primeiro motivo de trabalhar muito e crescer pouco. Uma semana sozinha engana, tem semana fraca e semana cheia. Então a gente olha o <b>mês inteiro, semana por semana, e separado por serviço.</b></p>
+    <h1>Agora,<br>o seu mês <em>real</em></h1>
+    <p class="intro-txt">Quase nenhuma maquiadora sabe quantas pessoas falam com ela por mês. E não saber é o primeiro motivo de trabalhar muito e crescer pouco. Uma semana sozinha engana — tem semana fraca e semana cheia. Então a gente olha o <b>mês inteiro, semana por semana, e separado por serviço.</b></p>
 
     <div class="card">
-      <div class="eyebrow">Passo 2</div>
+      <div class="eyebrow">Passo 2 de 4</div>
       <h2>Seu mês, <em>por serviço</em></h2>
-      <p class="sub">Você pode fazer de dois jeitos, escolhe o que combina com você agora.</p>
+      <p class="sub">Você pode fazer de dois jeitos — escolhe o que combina com você agora.</p>
 
       <div class="modo-pick">
         <button class="modo-op" id="modoMes" onclick="setModo('mes')">Já tenho meus números<span>do mês na mão</span></button>
         <button class="modo-op" id="modoSemana" onclick="setModo('semana')">Quero contar<span>semana por semana</span></button>
       </div>
 
-      <div class="modo-aviso">Se você já anota quantas pessoas te procuram e quantas fecham, é só lançar o total do mês. Se não tem esse número na mão, vale a pena contar semana por semana, com calma. Uma boa dica é pegar o mês passado como base, assim você já tem uma noção real de quanta gente chega até você e quantas viram cliente.</div>
+      <div class="modo-aviso">Se você já anota quantas pessoas te procuram e quantas fecham, é só lançar o total do mês. Se não tem esse número na mão, vale a pena contar semana por semana, com calma. Uma boa dica é pegar o mês passado como base — assim você já tem uma noção real de quanta gente chega até você e quantas viram cliente.</div>
 
       <!-- caminho: já tenho os números do mês -->
       <div id="blocoMes" style="display:none">
@@ -354,7 +378,7 @@
       <div class="resumo-contagem">
         <div class="rc"><div class="n" id="rcContatos">0</div><div class="t">te procuraram</div></div>
         <div class="rc"><div class="n" id="rcFechadas">0</div><div class="t">viraram cliente</div></div>
-        <div class="rc"><div class="n" id="rcConversao">—</div><div class="t">de cada 100</div></div>
+        <div class="rc"><div class="n" id="rcConversao">—</div><div class="t">fecham</div></div>
       </div>
       <div class="resumo-serv" id="resumoServ"></div>
       <p class="sub" id="resumoMedia" style="text-align:center;margin-top:14px"></p>
@@ -372,7 +396,7 @@
     <p class="intro-txt">Com o seu mês real na mão, dá pra fazer uma conta honesta. <b>Nada de número inventado.</b></p>
 
     <div class="card">
-      <div class="eyebrow">Passo 3</div>
+      <div class="eyebrow">Passo 3 de 4</div>
       <h2>Sua meta do <em>mês</em></h2>
       <p class="sub">Quanto você quer faturar nos próximos 30 dias?</p>
       <label class="f">Meta de faturamento (R$)</label>
@@ -381,30 +405,34 @@
 
     <div class="btn-row">
       <button class="btn ghost" onclick="irPara(2)">← voltar</button>
-      <button class="btn" onclick="irPara(4)">Ver minha verdade →</button>
+      <button class="btn" onclick="irPara(4)">Gerar meu diagnóstico →</button>
     </div>
   </div>
 
-  <!-- ===== TELA 4: RESULTADO ===== -->
+  <!-- ===== TELA 4: DIAGNÓSTICO ===== -->
   <div class="tela" id="tela4">
-    <h1>Sua <em>verdade</em><br>em números</h1>
-    <p class="intro-txt">Essa é a conta que quase ninguém faz. Lê com calma.</p>
+    <h1>Seu <em>diagnóstico</em></h1>
+    <p class="intro-txt">Isso não é só uma conta. É a leitura do seu negócio, feita com os números que você mesma trouxe. Lê com calma.</p>
 
     <div style="margin-top:24px">
+
+      <!-- 1. faturamento atual vs meta -->
       <div class="hero-res">
-        <div class="lbl">Pessoas que precisam te procurar por mês</div>
-        <div class="big" id="resContatos">0</div>
+        <div class="lbl">Faturamento estimado do seu mês</div>
+        <div class="big" id="resFat">R$ 0</div>
         <div class="ctx" id="resCtx"></div>
       </div>
 
       <div class="cad3">
-        <div class="cad"><div class="n" id="resSemana">0</div><div class="t">por semana</div></div>
-        <div class="cad"><div class="n" id="resDia">0</div><div class="t">por dia útil</div></div>
-        <div class="cad"><div class="n" id="resFechar">0</div><div class="t">clientes a fechar</div></div>
+        <div class="cad"><div class="n" id="resContatos">0</div><div class="t">te procuraram</div></div>
+        <div class="cad"><div class="n" id="resFechadas">0</div><div class="t">viraram cliente</div></div>
+        <div class="cad"><div class="n" id="resConv">—</div><div class="t">fecham</div></div>
       </div>
 
+      <!-- 2. gargalo principal + análise personalizada -->
       <div class="diagnostico" id="diagBox">
-        <div class="dt" id="diagTitulo"></div>
+        <div class="garg-badge">Seu principal gargalo é</div>
+        <div class="garg-nome" id="gargNome"></div>
         <div class="dtxt" id="diagTexto"></div>
         <div class="vaza-serv" id="vazaServ" style="display:none">
           <div class="vt">Sua conversão por serviço</div>
@@ -412,9 +440,25 @@
         </div>
       </div>
 
+      <!-- 3. dinheiro escapando -->
+      <div class="escape" id="escapeBox" style="display:none">
+        <div class="esc-tit">Quanto dinheiro está escapando hoje?</div>
+        <div class="esc-num" id="escNum">R$ 0</div>
+        <div class="esc-per">por mês, aproximadamente</div>
+        <div class="esc-txt" id="escTxt"></div>
+        <div class="esc-ano" id="escAno"></div>
+      </div>
+
+      <!-- 4. leitura dos indicadores -->
+      <div class="card" id="indicsBox" style="display:none;margin-top:0;margin-bottom:18px">
+        <div class="eyebrow">Leitura dos seus indicadores</div>
+        <div id="indLista"></div>
+      </div>
+
+      <!-- 5. as três saídas -->
       <div class="saidas" id="saidasBox">
         <div class="saidas-tit">As três saídas pra sua meta</div>
-        <div class="saidas-sub">Pra faturar o que você quer, existem três caminhos. Quase todo mundo só enxerga o primeiro.</div>
+        <div class="saidas-sub" id="saidasSub">Pra faturar o que você quer, existem três caminhos. Quase todo mundo só enxerga o primeiro.</div>
 
         <div class="saida-item">
           <div class="saida-cab"><span class="saida-num">1</span><span class="saida-nome">Mais gente chegando</span></div>
@@ -452,6 +496,13 @@
         </div>
       </div>
 
+      <!-- 6. o que isso te impede de conquistar -->
+      <div class="card" id="conqBox" style="display:none;margin-top:0;margin-bottom:18px">
+        <div class="eyebrow">O que isso está te impedindo de conquistar</div>
+        <ul class="conq-lista" id="conqLista"></ul>
+      </div>
+
+      <!-- 7. plano da semana -->
       <div class="plano">
         <div class="pt">Seu plano dessa semana</div>
         <div class="plano-item"><div class="pnum" id="planoConversas">0</div><div class="pdesc">conversas pra <b>começar</b>, gente nova te procurando</div></div>
@@ -460,30 +511,49 @@
       </div>
 
       <div class="detalhe-serv card" style="margin-top:18px">
-        <div class="dst">Quanto cada serviço precisa entregar</div>
+        <div class="dst">Quanto cada serviço precisa entregar pra meta</div>
         <div id="detalheServ"></div>
       </div>
 
+      <!-- 8. segmentação -->
+      <div class="card" id="objCard">
+        <div class="eyebrow">Antes do próximo passo</div>
+        <h2>Qual destes objetivos mais representa <em>você</em> hoje?</h2>
+        <p class="sub">Escolhe um. Isso ajuda a direcionar o conteúdo certo pra sua fase.</p>
+        <div class="obj-pick" id="objPick"></div>
+      </div>
+
+      <!-- 9. próximo passo: workshop -->
       <div class="convite-wk" id="conviteWk">
         <div class="cw-eyebrow">O próximo passo</div>
-        <div class="cw-titulo" id="cwTitulo">E agora, o caminho pra resolver</div>
+        <div class="cw-titulo" id="cwTitulo">Agora você sabe onde está o problema</div>
         <div class="cw-texto" id="cwTexto"></div>
-        <a class="cw-btn" href="https://arianneenaira-creator.github.io/Workshop-/" target="_blank">🎟️ Quero meu lugar no workshop</a>
-        <div class="cw-rodape">18 de junho · online · a partir de R$ 47,90</div>
+        <div class="cw-universal">Os exemplos que eu trago vêm do mercado de noivas, onde construí o meu negócio. Mas o que você vai aprender — <b>proposta de valor, posicionamento, diferenciação, método próprio e experiência que justifica preço</b> — vale pra qualquer maquiadora que quer ser mais valorizada e cobrar melhor pelo que entrega.</div>
+        <div class="cw-data">29 de junho · ao vivo · online</div>
+        <div class="cw-preco"><span class="cwp-lbl">a partir de</span> <span class="cwp-val">R$ 47,90</span></div>
+        <div class="cw-parcela">ou 12x de R$ 4,79 no cartão</div>
+        <a class="cw-btn" id="cwLink" href="https://arianneenaira-creator.github.io/Workshop-/" target="_blank">Quero aprender a resolver isso →</a>
       </div>
     </div>
 
     <div class="btn-row">
-      <button class="btn ghost" onclick="irPara(3)">← ajustar</button>
+      <button class="btn ghost" onclick="irPara(3)">← ajustar meus números</button>
       <span></span>
     </div>
 
-    <div class="assinatura">A caminhada não foi fácil, mas a clareza vale a pena.</div>
+    <div class="assinatura">Clareza é o primeiro passo de qualquer crescimento.</div>
     <button class="reset" onclick="limparTudo()">limpar tudo e começar de novo</button>
   </div>
 </div>
 
+<!-- overlay de análise -->
+<div class="analise-overlay" id="analiseOverlay">
+  <div class="an-spin"></div>
+  <div class="an-txt" id="anTxt">Lendo os números do seu mês…</div>
+</div>
+
 <script>
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function semanasZeradas(){return [{proc:0,fech:0},{proc:0,fech:0},{proc:0,fech:0},{proc:0,fech:0}];}
   function servPadrao(){
     return [
@@ -497,12 +567,15 @@
     meta:15000,
     tipos:{atend:true,ensino:true},
     modoContagem:'semana',
+    objetivo:null,
     servicos:servPadrao()
   };
 
   function normalizaServicos(){
     if(estado.modoContagem!=='mes' && estado.modoContagem!=='semana') estado.modoContagem='semana';
     if(!Array.isArray(estado.servicos)) estado.servicos=servPadrao();
+    if(!estado.tipos) estado.tipos={atend:true,ensino:true};
+    if(typeof estado.objetivo==='undefined') estado.objetivo=null;
     estado.servicos.forEach(s=>{
       if(!Array.isArray(s.semanas)||s.semanas.length!==4){s.semanas=semanasZeradas();}
       s.semanas.forEach(w=>{if(typeof w.proc!=='number')w.proc=0;if(typeof w.fech!=='number')w.fech=0;});
@@ -529,22 +602,18 @@
     const m=document.getElementById('meta'); if(m) m.value=estado.meta;
     document.getElementById('tipoAtend').classList.toggle('sel',estado.tipos.atend);
     document.getElementById('tipoEnsino').classList.toggle('sel',estado.tipos.ensino);
-    renderServicos();renderSemanas();calcular();
+    renderServicos();renderSemanas();renderObjetivos();calcular();
   }
 
   // ---- navegação ----
-  function irWorkshop(){
-    document.getElementById('tela0').classList.remove('ativa');
-    document.getElementById('telaW').classList.add('ativa');
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
   function comecar(){
     document.getElementById('tela0').classList.remove('ativa');
-    document.getElementById('telaW').classList.remove('ativa');
     document.getElementById('barraPassos').style.display='flex';
     irPara(1);
   }
+  let jaAnalisou=false;
   function irPara(n){
+    if(n===4 && !jaAnalisou){mostraAnalise();return;}
     document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
     document.getElementById('tela'+n).classList.add('ativa');
     document.getElementById('barraPassos').style.display='flex';
@@ -557,6 +626,26 @@
     if(n===2)aplicaModo();
     window.scrollTo({top:0,behavior:'smooth'});
     if(n===4)calcular();
+  }
+  // pequena pausa de "análise" antes do diagnóstico: aumenta a percepção
+  // de que houve uma leitura real dos dados (só na primeira vez)
+  function mostraAnalise(){
+    jaAnalisou=true;
+    const ov=document.getElementById('analiseOverlay');
+    const tx=document.getElementById('anTxt');
+    const msgs=['Lendo os números do seu mês…','Comparando com a sua meta…','Identificando o seu principal gargalo…'];
+    let i=0;
+    tx.textContent=msgs[0];
+    ov.classList.add('on');
+    const ciclo=setInterval(()=>{
+      i++;
+      if(i<msgs.length){tx.textContent=msgs[i];}
+      else{
+        clearInterval(ciclo);
+        ov.classList.remove('on');
+        irPara(4);
+      }
+    },750);
   }
 
   // ---- contagem por semana, separada por serviço ----
@@ -581,7 +670,7 @@
           const cs=w.proc>0?Math.round((w.fech/w.proc)*100)+' de 100':'';
           html+=`
           <div class="serv-bloco">
-            <div class="sbn"><span>${s.nome}</span><span class="sbconv">${cs}</span></div>
+            <div class="sbn"><span>${esc(s.nome)}</span><span class="sbconv">${cs}</span></div>
             <div class="sem-linha">
               <span class="ql">te procuraram</span>
               <div class="contador">
@@ -650,7 +739,7 @@
       const bloco=document.createElement('div');
       bloco.className='mes-serv';
       bloco.innerHTML=`
-        <div class="msn"><span>${s.nome}</span><span class="msconv">${conv}</span></div>
+        <div class="msn"><span>${esc(s.nome)}</span><span class="msconv">${conv}</span></div>
         <div class="mes-linha">
           <span class="ml-lbl">te procuraram no mês</span>
           <input type="number" min="0" inputmode="numeric" value="${p}" onchange="mesDiretoSet(${si},'proc',this.value)">
@@ -698,7 +787,7 @@
     const {contatos,fechadas,conv,semanasComDados}=totaisContagem();
     const a=document.getElementById('rcContatos'); if(a)a.textContent=contatos;
     const b=document.getElementById('rcFechadas'); if(b)b.textContent=fechadas;
-    const c=document.getElementById('rcConversao'); if(c)c.textContent=contatos>0?Math.round(conv*100):'—';
+    const c=document.getElementById('rcConversao'); if(c)c.textContent=contatos>0?Math.round(conv*100)+'%':'—';
     const rs=document.getElementById('resumoServ');
     if(rs){
       const porServ=totaisPorServico().filter(s=>s.proc>0);
@@ -706,7 +795,7 @@
       else{
         rs.innerHTML=porServ.map(s=>{
           const cv=s.conv!==null?Math.round(s.conv*100):0;
-          return `<div class="rs-row"><span class="rsn">${s.nome}</span><span class="rsv"><b>${s.proc}</b> chegaram · <b>${s.fech}</b> fecharam · ${cv} de 100</span></div>`;
+          return `<div class="rs-row"><span class="rsn">${esc(s.nome)}</span><span class="rsv"><b>${s.proc}</b> chegaram · <b>${s.fech}</b> fecharam · ${cv} de 100</span></div>`;
         }).join('');
       }
     }
@@ -735,7 +824,7 @@
     estado.servicos.forEach((s,i)=>{
       const row=document.createElement('div');
       row.className='serv-row';
-      row.innerHTML=`<input type="text" placeholder="Ex: Penteado" value="${s.nome||''}" oninput="updServ(${i},'nome',this.value)">
+      row.innerHTML=`<input type="text" placeholder="Ex: Penteado" value="${esc(s.nome||'')}" oninput="updServ(${i},'nome',this.value)">
         <input type="number" placeholder="0" value="${s.preco}" oninput="updServ(${i},'preco',this.value)">
         <button class="del" onclick="delServ(${i})">×</button>`;
       box.appendChild(row);
@@ -757,6 +846,36 @@
   function delServ(i){
     estado.servicos.splice(i,1);
     renderServicos();renderSemanas();salvar();
+  }
+
+  // ---- segmentação: objetivo ----
+  const OBJETIVOS=[
+    {slug:'atrair-mais-clientes',txt:'Atrair mais clientes'},
+    {slug:'converter-mais-orcamentos',txt:'Converter mais orçamentos'},
+    {slug:'cobrar-mais',txt:'Cobrar mais pelos meus serviços'},
+    {slug:'faturar-10k',txt:'Faturar acima de R$ 10 mil'},
+    {slug:'faturar-20k',txt:'Faturar acima de R$ 20 mil'},
+    {slug:'referencia-cidade',txt:'Me tornar referência na minha cidade'},
+  ];
+  function renderObjetivos(){
+    const box=document.getElementById('objPick');
+    if(!box)return;
+    box.innerHTML=OBJETIVOS.map(o=>
+      `<button class="obj-op${estado.objetivo===o.slug?' on':''}" onclick="setObjetivo('${o.slug}')"><span class="ring"></span>${o.txt}</button>`
+    ).join('');
+    atualizaLinkWorkshop();
+  }
+  function setObjetivo(slug){
+    estado.objetivo=slug;
+    renderObjetivos();
+    try{localStorage.setItem('maq-estado-v2',JSON.stringify(estado));}catch(e){}
+  }
+  // leva o objetivo na URL do workshop, pra CRM/automação ler depois
+  function atualizaLinkWorkshop(){
+    const a=document.getElementById('cwLink');
+    if(!a)return;
+    const base='https://arianneenaira-creator.github.io/Workshop-/';
+    a.href=estado.objetivo?base+'?objetivo='+encodeURIComponent(estado.objetivo):base;
   }
 
   // ---- dados e lógica do slider de preço (saída 3) ----
@@ -817,67 +936,93 @@
 
   // ---- cálculo final ----
   function fmt(v){return Math.round(v).toLocaleString('pt-BR');}
+
+  // identifica o gargalo principal a partir dos números
+  function identificaGargalo(d){
+    if(d.contatos===0) return 'sem-dados';
+    if(d.conv<0.30) return 'conversao';
+    if(d.clientesSemanaNec>10) return 'ticket';
+    if(d.contatos<d.conversasMes) return 'visibilidade';
+    return 'consistencia';
+  }
+
   function calcular(){
     atualizaResumoContagem();
     const {contatos,fechadas,conv,semanasComDados}=totaisContagem();
     const meta=estado.meta||0;
 
     const ativos=estado.servicos.filter(s=>s.preco>0&&(s.nome||'').trim()!=='');
-    const ticket=ativos.length?ativos.reduce((a,b)=>a+b.preco,0)/ativos.length:0;
+    const precoMedio=ativos.length?ativos.reduce((a,b)=>a+b.preco,0)/ativos.length:0;
+
+    // faturamento real estimado do mês = soma de (fechados × preço) por serviço
+    let fatAtual=0;
+    ativos.forEach(s=>{const t=totalServ(s);fatAtual+=t.f*s.preco;});
+
+    // ticket médio REAL: ponderado pelos clientes que fecharam.
+    // se ainda não fechou ninguém, usa a média de preços como referência.
+    const ticket=fechadas>0&&fatAtual>0?fatAtual/fechadas:precoMedio;
 
     const clientesMes=ticket>0?Math.ceil(meta/ticket):0;
     const taxa=conv>0?conv:0.3;
     const conversasMes=Math.ceil(clientesMes/taxa);
+    const convPct=Math.round(conv*100);
+    const gap=Math.max(0,meta-fatAtual);
 
-    const elC=document.getElementById('resContatos'); if(elC)elC.textContent=fmt(conversasMes);
-    const elS=document.getElementById('resSemana'); if(elS)elS.textContent=fmt(conversasMes/4);
-    const elD=document.getElementById('resDia'); if(elD)elD.textContent=fmt(conversasMes/22);
-    const elF=document.getElementById('resFechar'); if(elF)elF.textContent=fmt(clientesMes);
+    const d={contatos,fechadas,conv,convPct,meta,ticket,fatAtual,gap,clientesMes,conversasMes,clientesSemanaNec:clientesMes/4};
+    const gargalo=identificaGargalo(d);
 
-    let ctx;
-    if(conv>0){
-      ctx=`Você fecha ${Math.round(conv*100)} de cada 100 que te procuram. Pra faturar R$ ${fmt(meta)}, precisa fechar ${clientesMes} clientes, o que pede ${fmt(conversasMes)} conversas no mês.`;
-    }else{
-      ctx=`Volte ao passo 2 e conte seu mês. Por enquanto usei 30 de cada 100 como referência, mas o número real muda tudo.`;
+    // ===== hero: faturamento atual vs meta =====
+    const elFat=document.getElementById('resFat');
+    if(elFat)elFat.textContent='R$ '+fmt(fatAtual);
+    const elCtx=document.getElementById('resCtx');
+    if(elCtx){
+      if(contatos===0){
+        elCtx.innerHTML='Volte ao passo 2 e conte seu mês. Sem o seu número real, o diagnóstico não tem como ser preciso.';
+      }else if(fatAtual>=meta&&meta>0){
+        elCtx.innerHTML=`Sua meta é <b>R$ ${fmt(meta)}</b> — e os seus números já dão conta dela. O diagnóstico abaixo mostra como consolidar e crescer a partir daqui.`;
+      }else{
+        elCtx.innerHTML=`Sua meta é <b>R$ ${fmt(meta)}</b>. Faltam <b>R$ ${fmt(gap)}</b> por mês — e o diagnóstico abaixo mostra exatamente onde esse valor está parado.`;
+      }
     }
-    const elCtx=document.getElementById('resCtx'); if(elCtx)elCtx.textContent=ctx;
 
+    const elC=document.getElementById('resContatos'); if(elC)elC.textContent=fmt(contatos);
+    const elF=document.getElementById('resFechadas'); if(elF)elF.textContent=fmt(fechadas);
+    const elV=document.getElementById('resConv'); if(elV)elV.textContent=contatos>0?convPct+'%':'—';
+
+    // plano da semana (ritmo necessário pra meta)
     const pc=document.getElementById('planoConversas'); if(pc)pc.textContent=fmt(conversasMes/4);
     const pf=document.getElementById('planoFechar'); if(pf)pf.textContent=fmt(clientesMes/4);
     const pd=document.getElementById('planoDia'); if(pd)pd.textContent=fmt(conversasMes/22);
 
-    // ===== diagnóstico do gargalo =====
-    const conversasReaisMes=contatos;
+    // ===== gargalo + análise personalizada =====
     const box=document.getElementById('diagBox');
     if(!box)return;
-    const tit=document.getElementById('diagTitulo');
+    const nome=document.getElementById('gargNome');
     const txt=document.getElementById('diagTexto');
     box.className='diagnostico';
 
-    const convPct=Math.round(conv*100);
-    const faltaGente=conversasReaisMes < conversasMes;
-    const faltaConv=conv>0 && conv<0.3;
+    const faltaGente=contatos<conversasMes;
 
-    if(contatos===0){
+    if(gargalo==='sem-dados'){
       box.classList.add('alcance');
-      tit.textContent='Falta o mais importante';
-      txt.innerHTML='Você ainda não contou seu mês. Sem saber quantas pessoas te procuram, o resto é adivinhação. Volta no passo 2 e preenche as quatro semanas, serviço por serviço, vale mais que qualquer meta no papel.';
-    } else if(faltaConv && faltaGente){
+      nome.textContent='Falta o seu número real';
+      txt.innerHTML='Você ainda não contou seu mês. Sem saber quantas pessoas te procuram, o resto é adivinhação. Volta no passo 2 e preenche as quatro semanas, serviço por serviço — vale mais que qualquer meta no papel.';
+    } else if(gargalo==='conversao'){
       box.classList.add('condu');
-      tit.textContent='Seu maior buraco está na conversa';
-      txt.innerHTML=`Olha o que seus números contam: no mês, <b>${fmt(conversasReaisMes)}</b> pessoas te procuraram e só <b>${convPct} de cada 100</b> viraram cliente. Tem duas coisas acontecendo ao mesmo tempo, mas a ordem importa.<br><br><b>Primeiro</b>, o problema está na conversa, gente chega e escapa depois do "quanto custa". É aí que mais dinheiro vaza, e é a parte que dá pra aprender. Se você só fechar melhor o que já chega, salta de ${fechadas} pra perto de ${Math.round(conversasReaisMes*0.5)} clientes no mês sem atender uma pessoa nova.<br><br><b>Depois</b>, sim, ainda vai faltar gente chegando pra bater os R$ ${fmt(meta)}. Mas resolver alcance antes de saber conduzir é encher um balde furado. Conserta a conversa primeiro.`;
-    } else if(faltaConv){
-      box.classList.add('condu');
-      tit.textContent='Seu problema está na conversa, não no alcance';
-      txt.innerHTML=`Gente te procura, o volume está bom: <b>${fmt(conversasReaisMes)}</b> pessoas no mês. O que trava é o que vem depois.<br><br>De cada 100 que chegam, só <b>${convPct}</b> viram cliente. O dinheiro não está faltando lá fora, ele está vazando dentro da sua conversa, no momento do orçamento e da condução do atendimento.<br><br>Se você subir essa conversão, fecha mais com a <b>mesma</b> quantidade de gente que já te procura. É exatamente aqui que se ganha ou se perde, e é a parte que dá pra aprender e ajustar.`;
-    } else if(faltaGente){
+      nome.textContent='Conversão';
+      txt.innerHTML=`No seu mês, <b>${fmt(contatos)}</b> pessoas chegaram até você interessadas — e só <b>${fmt(fechadas)}</b> viraram clientes. Isso quer dizer que o seu problema não é falta de procura: é o que acontece entre o <b>"quanto custa?"</b> e o <b>"fechado"</b>.<br><br>Quando a conversão está abaixo de 30 de cada 100, quase nunca é preço. É <b>percepção de valor</b>: a cliente não consegue enxergar, na conversa, a diferença entre você e qualquer outro orçamento que ela pediu no mesmo dia. E quando tudo parece igual, ela decide pelo mais barato.<br><br>É por isso que você sente que trabalha muito e cresce pouco: você paga o custo de atrair toda essa gente — conteúdo, stories, indicação — e deixa a maior parte escapar na última etapa. Se isso continuar igual, atrair mais gente só aumenta o desperdício. ${faltaGente?'Ainda vai faltar volume pra meta depois, mas resolver alcance antes de saber conduzir é encher um balde furado. <b>Conserta a conversa primeiro.</b>':''}`;
+    } else if(gargalo==='ticket'){
       box.classList.add('alcance');
-      tit.textContent='Você converte bem, falta gente chegando';
-      txt.innerHTML=`Sua conversa fecha bem: <b>${convPct} de cada 100</b> viram cliente, isso é raro e é o seu ponto forte. O problema não é como você atende, é o tamanho da porta de entrada.<br><br>Hoje chegam cerca de <b>${fmt(conversasReaisMes)}</b> pessoas por mês e, pra faturar R$ ${fmt(meta)}, você precisaria de <b>${fmt(conversasMes)}</b>. A diferença é o que falta pra meta fechar.<br><br>Seu foco agora não é técnica de fechamento, é ser <b>vista por mais gente certa</b>: conteúdo, presença e indicação. Mais gente boa chegando, com a sua conversão, e a conta fecha.`;
+      nome.textContent='Ticket médio';
+      txt.innerHTML=`Seus números mostram um padrão que quase ninguém percebe sozinha: pra bater a meta de <b>R$ ${fmt(meta)}</b> com o seu ticket médio atual (<b>R$ ${fmt(ticket)}</b>), você precisaria fechar <b>${fmt(clientesMes)}</b> clientes por mês — cerca de <b>${fmt(clientesMes/4)}</b> por semana. Isso não é um problema de esforço. É um problema de <b>valor por atendimento</b>.<br><br>Quando o ticket é baixo, cada real de faturamento custa caro em tempo e energia. Você lota a agenda, cansa, e mesmo assim o número final decepciona. A saída não é caber mais cliente no dia — é fazer <b>cada atendimento valer mais</b>: oferta, experiência e posicionamento que justificam um preço maior.<br><br>Se nada mudar, o teto do seu faturamento continua sendo o teto da sua agenda. E agenda cheia com ticket baixo é a receita exata do "trabalho muito e cresço pouco".`;
+    } else if(gargalo==='visibilidade'){
+      box.classList.add('alcance');
+      nome.textContent='Visibilidade';
+      txt.innerHTML=`Sua conversa fecha bem: <b>${convPct} de cada 100</b> que te procuram viram clientes — isso é um ponto forte raro. O que está segurando o seu faturamento é o <b>tamanho da porta de entrada</b>: hoje chegam cerca de <b>${fmt(contatos)}</b> pessoas por mês, e a sua meta pede <b>${fmt(conversasMes)}</b>.<br><br>Isso costuma acontecer com maquiadoras boas demais pro alcance que têm: o trabalho é excelente, mas pouca gente certa fica sabendo. E não se resolve só "postando mais" — se resolve com <b>posicionamento</b>: ser encontrada e lembrada pelas clientes que pagam o que você vale.<br><br>Enquanto isso não muda, o seu crescimento fica refém da sorte e da indicação espontânea. O mês bom depende de fatores que você não controla — e é daí que vem a sensação de imprevisibilidade.`;
     } else {
       box.classList.add('bom');
-      tit.textContent='Os números fecham';
-      txt.innerHTML=`Pelo que você contou no mês, o volume de gente (<b>${fmt(conversasReaisMes)}</b>) e a sua conversão (<b>${convPct} de cada 100</b>) dão conta da meta de R$ ${fmt(meta)}. Agora é manter o ritmo e a constância, que é onde quase todo mundo tropeça.`;
+      nome.textContent='Consistência e crescimento';
+      txt.innerHTML=`Seus números fecham: a procura que você tem (<b>${fmt(contatos)}</b> pessoas no mês), com a sua conversão (<b>${convPct} de cada 100</b>), dá conta da meta de <b>R$ ${fmt(meta)}</b>. Isso te coloca num ponto raro — e perigoso, porque é exatamente aqui que muita maquiadora estaciona.<br><br>Seu próximo gargalo não está na planilha: está em <b>consistência e posicionamento</b>. Manter esse ritmo todo mês, sem depender de temporada — e começar a subir o valor do seu trabalho enquanto a demanda está a seu favor.<br><br>Quem cresce a partir desse ponto não é quem trabalha mais. É quem transforma demanda em <b>autoridade</b>: método próprio, oferta mais forte, preço melhor.`;
     }
 
     // ===== conversão por serviço, destacando o que mais vaza =====
@@ -890,11 +1035,83 @@
       vazaLista.innerHTML=porServ.map(s=>{
         const cv=Math.round(s.conv*100);
         const ehPior=porServ.length>1 && s===pior && s.conv<0.4;
-        return `<div class="vaza-row ${ehPior?'pior':''}"><span class="vn">${s.nome}${ehPior?' · onde mais escapa':''}</span><span class="vv">${cv} de 100 fecham</span></div>`;
+        return `<div class="vaza-row ${ehPior?'pior':''}"><span class="vn">${esc(s.nome)}${ehPior?' · onde mais escapa':''}</span><span class="vv">${cv} de 100 fecham</span></div>`;
       }).join('');
       vazaBox.style.display='block';
     }else{
       vazaBox.style.display='none';
+    }
+
+    // ===== quanto dinheiro está escapando =====
+    const escBox=document.getElementById('escapeBox');
+    const escNum=document.getElementById('escNum');
+    const escTxt=document.getElementById('escTxt');
+    const escAno=document.getElementById('escAno');
+    if(escBox&&escNum&&escTxt&&escAno){
+      let escapa=0,frase='';
+      if(gargalo==='conversao'&&ticket>0){
+        const alvo=0.40;
+        escapa=(alvo-conv)*contatos*ticket;
+        frase=`Se a sua taxa de conversão subisse de <b>${convPct} pra 40 de cada 100</b>, mantendo exatamente a mesma quantidade de pessoas te procurando (${fmt(contatos)} por mês) e o mesmo ticket médio, você poderia faturar aproximadamente <b>R$ ${fmt(escapa)} a mais por mês</b>. Sem atender uma pessoa nova. Sem postar mais. Só fechando melhor o que já chega.`;
+      }else if(gargalo==='ticket'&&fechadas>0){
+        const aumento=ticket*0.2;
+        escapa=fechadas*aumento;
+        frase=`Se o seu ticket médio subisse cerca de <b>R$ ${fmt(aumento)}</b> (20% a mais por atendimento), mantendo o mesmo volume de clientes que você já fecha hoje (${fmt(fechadas)} por mês), o seu faturamento aumentaria aproximadamente <b>R$ ${fmt(escapa)} por mês</b> — com o mesmo trabalho, a mesma agenda e o mesmo cansaço de hoje.`;
+      }else if(gargalo==='visibilidade'&&conv>0&&ticket>0){
+        const faltam=Math.max(0,conversasMes-contatos);
+        escapa=faltam*conv*ticket;
+        frase=`Com <b>${fmt(faltam)} novos orçamentos por mês</b>, mantendo a sua taxa de conversão atual (${convPct} de cada 100), o seu faturamento aumentaria aproximadamente <b>R$ ${fmt(escapa)} por mês</b>. A sua conversa já fecha — o que falta é mais gente certa chegando até ela.`;
+      }else if(gargalo==='consistencia'&&fechadas>0&&ticket>0){
+        escapa=fechadas*ticket*0.15;
+        frase=`Os seus números fecham — então aqui o que escapa não é desperdício, é <b>crescimento que ainda não foi cobrado</b>. Um reajuste de 15% no seu ticket, com a demanda que você já tem, representaria cerca de <b>R$ ${fmt(escapa)} a mais por mês</b>, sem nenhum atendimento adicional.`;
+      }
+      if(escapa>0){
+        escNum.textContent='R$ '+fmt(escapa);
+        escTxt.innerHTML=frase;
+        escAno.innerHTML=`Em um ano, isso representa cerca de <b>R$ ${fmt(escapa*12)}</b>.`;
+        escBox.style.display='block';
+      }else{
+        escBox.style.display='none';
+      }
+    }
+
+    // ===== leitura dos indicadores =====
+    const indBox=document.getElementById('indicsBox');
+    const indLista=document.getElementById('indLista');
+    if(indBox&&indLista){
+      if(contatos===0){
+        indBox.style.display='none';
+      }else{
+        const inds=[];
+        // 1. conversão
+        let cCls,cTxt,cExp;
+        if(conv<0.30){cCls='s-red';cTxt='Precisa de atenção';cExp='Menos de 30 de cada 100 orçamentos viram cliente. É aqui que mais dinheiro escapa — e é a parte que mais dá pra aprender e ajustar.';}
+        else if(conv<=0.50){cCls='s-yel';cTxt='Saudável';cExp='Entre 30 e 50 de cada 100 fecham. Está dentro do esperado, e ainda há espaço pra fechar mais com a mesma procura.';}
+        else{cCls='s-grn';cTxt='Excelente';cExp='Mais de 50 de cada 100 fecham. Sua conversa vende bem — esse é um dos seus maiores ativos.';}
+        inds.push({dot:cCls==='s-red'?'🔴':cCls==='s-yel'?'🟡':'🟢',nome:'Taxa de conversão',val:convPct+'%',cls:cCls,st:cTxt,exp:cExp});
+        // 2. volume de procura vs necessário
+        if(conversasMes>0){
+          const razao=contatos/conversasMes;
+          let vCls,vTxt,vExp;
+          if(razao<0.6){vCls='s-red';vTxt='Precisa de atenção';vExp=`Chegam ${fmt(contatos)} pessoas por mês e a sua meta pede ${fmt(conversasMes)}. A porta de entrada está estreita demais pro tamanho do seu objetivo.`;}
+          else if(razao<1){vCls='s-yel';vTxt='Quase lá';vExp=`Chegam ${fmt(contatos)} pessoas por mês de ${fmt(conversasMes)} necessárias. Falta pouco volume — um empurrão de visibilidade resolve.`;}
+          else{vCls='s-grn';vTxt='Excelente';vExp='A quantidade de gente que te procura hoje já dá conta da sua meta. Aqui você não precisa correr atrás de mais ninguém.';}
+          inds.push({dot:vCls==='s-red'?'🔴':vCls==='s-yel'?'🟡':'🟢',nome:'Volume de procura',val:fmt(contatos)+' / mês',cls:vCls,st:vTxt,exp:vExp});
+        }
+        // 3. esforço da meta (ticket)
+        if(ticket>0&&meta>0){
+          const porSem=clientesMes/4;
+          let tCls,tTxt,tExp;
+          if(porSem>10){tCls='s-red';tTxt='Meta pesada demais';tExp=`Com o ticket de R$ ${fmt(ticket)}, a meta exige ${fmt(clientesMes)} clientes por mês (${fmt(porSem)} por semana). O caminho aqui é valor, não volume.`;}
+          else if(porSem>6){tCls='s-yel';tTxt='Ritmo alto';tExp=`A meta pede ${fmt(porSem)} fechamentos por semana. É possível, mas um ticket maior deixaria essa conta bem mais leve.`;}
+          else{tCls='s-grn';tTxt='Saudável';tExp=`A meta pede cerca de ${fmt(porSem)} fechamentos por semana — um ritmo que cabe na agenda sem te esgotar.`;}
+          inds.push({dot:tCls==='s-red'?'🔴':tCls==='s-yel'?'🟡':'🟢',nome:'Ticket médio × meta',val:'R$ '+fmt(ticket),cls:tCls,st:tTxt,exp:tExp});
+        }
+        indLista.innerHTML=inds.map(i=>
+          `<div class="ind-row"><span class="ind-dot">${i.dot}</span><div class="ind-corpo"><div class="ind-nome"><span>${i.nome} · ${i.val}</span><span class="ind-status ${i.cls}">${i.st}</span></div><div class="ind-exp">${i.exp}</div></div></div>`
+        ).join('');
+        indBox.style.display='block';
+      }
     }
 
     // ===== AS TRÊS SAÍDAS PRA META =====
@@ -903,17 +1120,26 @@
     janelaPreco.conv=taxa;      // conversão real (ou 0.3 de referência)
     janelaPreco.convReal=conv;  // conversão de verdade (0 se não contou)
     janelaPreco.ticketHoje=ticket;
-    janelaPreco.genteHoje=conversasReaisMes;
+    janelaPreco.genteHoje=contatos;
+
+    const sSub=document.getElementById('saidasSub');
+    if(sSub){
+      if(conv>0&&conversasMes>0){
+        sSub.innerHTML=`Pra faturar <b>R$ ${fmt(meta)}</b>, você precisa de cerca de <b>${fmt(conversasMes)}</b> conversas no mês (${fmt(conversasMes/22)} por dia útil). Existem três caminhos pra chegar lá — quase todo mundo só enxerga o primeiro.`;
+      }else{
+        sSub.textContent='Pra faturar o que você quer, existem três caminhos. Quase todo mundo só enxerga o primeiro.';
+      }
+    }
 
     const saidaGente=document.getElementById('saidaGente');
     const saidaConv=document.getElementById('saidaConv');
     if(saidaGente&&saidaConv){
       if(conv>0){
-        const faltam=Math.max(0,conversasMes-conversasReaisMes);
+        const faltam=Math.max(0,conversasMes-contatos);
         if(faltam>0){
-          saidaGente.innerHTML=`Hoje chegam <b>${fmt(conversasReaisMes)}</b> pessoas no mês. Mantendo a sua conversão de ${convPct} de cada 100, pra bater a meta precisariam chegar <b>${fmt(conversasMes)}</b>. Faltam <b>${fmt(faltam)}</b> pessoas a mais te procurando.`;
+          saidaGente.innerHTML=`Hoje chegam <b>${fmt(contatos)}</b> pessoas no mês. Mantendo a sua conversão de ${convPct} de cada 100, pra bater a meta precisariam chegar <b>${fmt(conversasMes)}</b>. Faltam <b>${fmt(faltam)}</b> pessoas a mais te procurando.`;
         }else{
-          saidaGente.innerHTML=`Já chega gente suficiente: <b>${fmt(conversasReaisMes)}</b> pessoas no mês dão conta da meta com a sua conversão atual. Aqui você não precisa correr atrás de mais ninguém.`;
+          saidaGente.innerHTML=`Já chega gente suficiente: <b>${fmt(contatos)}</b> pessoas no mês dão conta da meta com a sua conversão atual. Aqui você não precisa correr atrás de mais ninguém.`;
         }
         const convAlvo=Math.min(100,Math.round(convPct*1.5));
         saidaConv.innerHTML=`Você fecha <b>${convPct} de cada 100</b> hoje. Se subisse pra <b>${convAlvo} de cada 100</b>, fecharia mais clientes com exatamente a mesma gente que já te procura, sem atender uma pessoa nova. É a parte que dá pra aprender.`;
@@ -925,6 +1151,50 @@
 
     // monta o slider de preço em torno do ticket de hoje
     montaSliderPreco();
+
+    // ===== o que isso te impede de conquistar =====
+    const conqBox=document.getElementById('conqBox');
+    const conqLista=document.getElementById('conqLista');
+    if(conqBox&&conqLista){
+      const conquistas={
+        'conversao':[
+          'uma agenda mais previsível, sem depender de atrair cada vez mais gente',
+          'faturar mais com a procura que você já tem hoje',
+          'cobrar com segurança, sem medo do "tá caro"',
+          'trabalhar com clientes que chegam decididas — não caçando o menor preço',
+          'a tranquilidade de saber que orçamento enviado tem caminho pra virar contrato',
+        ],
+        'visibilidade':[
+          'uma agenda preenchida com antecedência, sem meses de vazio',
+          'ser reconhecida como referência na sua cidade',
+          'atrair clientes que já chegam valorizando o seu trabalho',
+          'crescer com previsibilidade, sem depender só de indicação espontânea',
+          'fôlego financeiro pra investir no seu aperfeiçoamento sem aperto',
+        ],
+        'ticket':[
+          'faturar mais sem lotar ainda mais a agenda',
+          'cobrar o que o seu nível de entrega realmente merece',
+          'atender menos e melhor, com mais presença em cada cliente',
+          'fôlego financeiro pra investir em você e no seu espaço',
+          'sair do ciclo de trabalhar muito e sobrar pouco no fim do mês',
+        ],
+        'consistencia':[
+          'transformar a demanda que você já tem em autoridade e reconhecimento',
+          'subir seus preços com a segurança de quem tem procura',
+          'crescer de patamar sem dobrar a carga de trabalho',
+          'construir um nome que escolhe clientes — e não o contrário',
+        ],
+      };
+      const lista=conquistas[gargalo];
+      if(lista&&contatos>0){
+        conqLista.innerHTML=lista.map(c=>`<li>${c}</li>`).join('');
+        conqBox.style.display='block';
+      }else{
+        conqBox.style.display='none';
+      }
+    }
+
+    // ===== quanto cada serviço precisa entregar =====
     const ds=document.getElementById('detalheServ');
     ds.innerHTML='';
     if(ativos.length===0){
@@ -935,7 +1205,7 @@
         const qtd=Math.ceil(peso/s.preco);
         const row=document.createElement('div');
         row.className='ds-row';
-        row.innerHTML=`<span class="dsn">${s.nome||'Serviço'} · R$ ${fmt(s.preco)}</span><span class="dsv">${qtd} no mês</span>`;
+        row.innerHTML=`<span class="dsn">${esc(s.nome||'Serviço')} · R$ ${fmt(s.preco)}</span><span class="dsv">${qtd} no mês</span>`;
         ds.appendChild(row);
       });
     }
@@ -944,25 +1214,30 @@
     const cwTit=document.getElementById('cwTitulo');
     const cwTxt=document.getElementById('cwTexto');
     if(cwTit&&cwTxt){
-      if(contatos===0){
+      if(gargalo==='sem-dados'){
         cwTit.textContent='Quando você tiver seu número, o caminho é esse';
-        cwTxt.innerHTML='Assim que você contar seu mês aqui em cima, vai ver com clareza onde está o buraco. E o workshop é onde a gente trabalha justamente isso: atrair os clientes certos, fechar melhor e montar um plano de crescimento que não depende de você trabalhar mais horas.';
-      } else if(faltaConv){
-        cwTit.textContent='Seu dinheiro está vazando na conversa, dá pra estancar';
-        cwTxt.innerHTML='Você viu que gente chega, mas escapa na hora do orçamento. <b>Essa é a parte que mais dá pra aprender e a que mais muda seu faturamento.</b> No workshop eu te mostro como conduzir o atendimento e o orçamento pra fechar mais com a mesma gente que já te procura, sem precisar atender uma pessoa a mais.';
-      } else if(faltaGente){
-        cwTit.textContent='Você fecha bem, agora falta ser vista por mais gente';
-        cwTxt.innerHTML='Sua conversa converte, seu ponto fraco é o tamanho da porta de entrada. <b>No workshop eu te mostro como atrair mais clientes certos</b>, com presença, conteúdo e indicação, pra chegar gente boa na quantidade que a sua meta pede, sem baratear o seu trabalho.';
+        cwTxt.innerHTML='Assim que você contar seu mês aqui em cima, vai ver com clareza onde o seu crescimento está parado. E o workshop é onde a gente trabalha justamente isso: atrair os clientes certos, fechar melhor e construir um plano de crescimento que não depende de você trabalhar mais horas.';
+      } else if(gargalo==='conversao'){
+        cwTit.textContent='Você já sabe onde está o problema. O próximo passo é aprender a corrigir.';
+        cwTxt.innerHTML='O seu diagnóstico mostrou: gente chega, mas escapa na hora do orçamento. <b>Essa é a parte que mais dá pra aprender — e a que mais muda o seu faturamento.</b> No workshop eu mostro como construir percepção de valor na conversa, conduzir o atendimento e apresentar o orçamento de um jeito que fecha mais, com a mesma gente que já te procura hoje.';
+      } else if(gargalo==='ticket'){
+        cwTit.textContent='Você já sabe onde está o problema. O próximo passo é aprender a corrigir.';
+        cwTxt.innerHTML='O seu diagnóstico mostrou: o que segura o seu faturamento não é volume, é <b>valor por atendimento</b>. No workshop eu mostro como construir uma oferta mais forte, um posicionamento que justifica preço e um método próprio que te diferencia — pra cada atendimento seu valer mais, sem precisar lotar ainda mais a agenda.';
+      } else if(gargalo==='visibilidade'){
+        cwTit.textContent='Você já sabe onde está o problema. O próximo passo é aprender a corrigir.';
+        cwTxt.innerHTML='O seu diagnóstico mostrou: sua conversa converte, o que falta é ser vista por mais gente certa. <b>No workshop eu mostro como construir posicionamento e autoridade</b> — pra chegar gente boa na quantidade que a sua meta pede, sem baratear o seu trabalho e sem virar refém de tendência de internet.';
       } else {
-        cwTit.textContent='Seus números fecham, agora é crescer com plano';
-        cwTxt.innerHTML='Você está num ponto raro, sua conta fecha. <b>O próximo passo não é trabalhar mais, é ter um plano de crescimento.</b> É disso que trata o workshop: como subir de patamar, ser escolhida primeiro e cobrar melhor, sem virar refém da agenda lotada.';
+        cwTit.textContent='Seus números fecham. Agora é crescer com método.';
+        cwTxt.innerHTML='Você está num ponto raro: sua conta fecha. <b>O próximo passo não é trabalhar mais — é subir de patamar.</b> No workshop eu mostro como transformar essa demanda em autoridade: método próprio, oferta mais forte e preço melhor, pra crescer sem virar refém da agenda lotada.';
       }
     }
+    atualizaLinkWorkshop();
   }
 
   function limparTudo(){
-    estado={meta:15000,tipos:{atend:true,ensino:true},servicos:servPadrao()};
+    estado={meta:15000,tipos:{atend:true,ensino:true},modoContagem:'semana',objetivo:null,servicos:servPadrao()};
     try{localStorage.removeItem('maq-estado-v2');}catch(e){}
+    jaAnalisou=false;
     aplicarEstado();irPara(1);
   }
 
