@@ -401,6 +401,20 @@
       <p class="sub">Quanto você quer faturar nos próximos 30 dias?</p>
       <label class="f">Meta de faturamento (R$)</label>
       <input type="number" id="meta" value="15000" oninput="salvar()">
+
+      <label class="f" style="margin-top:22px">Você já tem algo garantido pra esse mês?</label>
+      <p class="sub" style="margin-bottom:12px">Muita maquiadora já tem serviços fechados pra esse mês — dinheiro que já vai entrar. Se for o seu caso, conta aqui que a gente desconta da meta e te mostra só o que ainda falta correr atrás.</p>
+      <div class="modo-pick" style="margin:0">
+        <button class="modo-op" id="metaAgendado" onclick="setModoMeta('agendado')">Já tenho agendamentos<span>pra esse mês</span></button>
+        <button class="modo-op on" id="metaZero" onclick="setModoMeta('zero')">Quero calcular<span>do zero</span></button>
+      </div>
+
+      <div id="blocoAgendado" style="display:none;margin-top:16px">
+        <label class="f">Quanto você já tem garantido (R$)</label>
+        <input type="number" id="agendado" min="0" placeholder="0" inputmode="numeric" oninput="salvar()">
+        <p class="sub" style="margin-top:8px;margin-bottom:0">Some o valor dos serviços que você já fechou e que acontecem nesse mês — só o que já é certo.</p>
+        <div class="modo-aviso" id="agendadoResumo" style="margin-top:14px;display:none"></div>
+      </div>
     </div>
 
     <div class="btn-row">
@@ -565,6 +579,8 @@
   }
   let estado={
     meta:15000,
+    modoMeta:'zero',
+    agendado:0,
     tipos:{atend:true,ensino:true},
     modoContagem:'semana',
     objetivo:null,
@@ -576,6 +592,8 @@
     if(!Array.isArray(estado.servicos)) estado.servicos=servPadrao();
     if(!estado.tipos) estado.tipos={atend:true,ensino:true};
     if(typeof estado.objetivo==='undefined') estado.objetivo=null;
+    if(estado.modoMeta!=='agendado' && estado.modoMeta!=='zero') estado.modoMeta='zero';
+    if(typeof estado.agendado!=='number' || isNaN(estado.agendado)) estado.agendado=0;
     estado.servicos.forEach(s=>{
       if(!Array.isArray(s.semanas)||s.semanas.length!==4){s.semanas=semanasZeradas();}
       s.semanas.forEach(w=>{if(typeof w.proc!=='number')w.proc=0;if(typeof w.fech!=='number')w.fech=0;});
@@ -586,6 +604,8 @@
   function salvar(){
     const m=document.getElementById('meta');
     if(m) estado.meta=parseFloat(m.value)||0;
+    const ag=document.getElementById('agendado');
+    if(ag) estado.agendado=Math.max(0,parseFloat(ag.value)||0);
     try{localStorage.setItem('maq-estado-v2',JSON.stringify(estado));}catch(e){}
     calcular();
   }
@@ -600,6 +620,8 @@
   function aplicarEstado(){
     normalizaServicos();
     const m=document.getElementById('meta'); if(m) m.value=estado.meta;
+    const ag=document.getElementById('agendado'); if(ag) ag.value=estado.agendado?estado.agendado:'';
+    aplicaModoMeta();
     document.getElementById('tipoAtend').classList.toggle('sel',estado.tipos.atend);
     document.getElementById('tipoEnsino').classList.toggle('sel',estado.tipos.ensino);
     renderServicos();renderSemanas();renderObjetivos();calcular();
@@ -761,6 +783,40 @@
     serv.semanas[0][campo]=v;
     if(serv.semanas[0].fech>serv.semanas[0].proc){serv.semanas[0].fech=serv.semanas[0].proc;}
     renderMesDireto();salvar();
+  }
+
+  // ---- meta: calcular do zero ou descontar o que já está agendado ----
+  function setModoMeta(modo){
+    estado.modoMeta=modo;
+    aplicaModoMeta();
+    salvar();
+  }
+  function aplicaModoMeta(){
+    const ehAg=estado.modoMeta==='agendado';
+    const bloco=document.getElementById('blocoAgendado');
+    const oAg=document.getElementById('metaAgendado');
+    const oZ=document.getElementById('metaZero');
+    if(bloco)bloco.style.display=ehAg?'block':'none';
+    if(oAg)oAg.classList.toggle('on',ehAg);
+    if(oZ)oZ.classList.toggle('on',!ehAg);
+  }
+  // valor da meta que ainda falta correr atrás (meta cheia menos o já garantido)
+  function agendadoAtivo(){
+    return estado.modoMeta==='agendado'?Math.max(0,estado.agendado||0):0;
+  }
+  function atualizaMetaResumo(){
+    const box=document.getElementById('agendadoResumo');
+    if(!box)return;
+    const metaCheia=estado.meta||0;
+    const agRaw=agendadoAtivo();
+    if(estado.modoMeta!=='agendado'||agRaw<=0){box.style.display='none';return;}
+    if(agRaw>=metaCheia&&metaCheia>0){
+      box.innerHTML=`Você já tem <b>R$ ${fmt(agRaw)}</b> garantidos — isso já cobre a sua meta de R$ ${fmt(metaCheia)}. Tudo que entrar agora é crescimento. ✨`;
+    }else{
+      const falta=Math.max(0,metaCheia-agRaw);
+      box.innerHTML=`Você já tem <b>R$ ${fmt(agRaw)}</b> garantidos, então falta faturar <b>R$ ${fmt(falta)}</b>. É esse valor que o diagnóstico vai usar daqui pra frente.`;
+    }
+    box.style.display='block';
   }
 
   // ---- totais do mês ----
@@ -948,8 +1004,14 @@
 
   function calcular(){
     atualizaResumoContagem();
+    atualizaMetaResumo();
     const {contatos,fechadas,conv,semanasComDados}=totaisContagem();
-    const meta=estado.meta||0;
+    // meta cheia é o objetivo; agendado é o que já está fechado pra esse mês.
+    // a partir daqui o cálculo trabalha com a meta EFETIVA = o que ainda falta.
+    const metaCheia=estado.meta||0;
+    const agRaw=agendadoAtivo();
+    const agendado=Math.min(agRaw,metaCheia);
+    const meta=Math.max(0,metaCheia-agendado);
 
     const ativos=estado.servicos.filter(s=>s.preco>0&&(s.nome||'').trim()!=='');
     const precoMedio=ativos.length?ativos.reduce((a,b)=>a+b.preco,0)/ativos.length:0;
@@ -978,6 +1040,10 @@
     if(elCtx){
       if(contatos===0){
         elCtx.innerHTML='Volte ao passo 2 e conte seu mês. Sem o seu número real, o diagnóstico não tem como ser preciso.';
+      }else if(agendado>0 && meta<=0){
+        elCtx.innerHTML=`Você já tem <b>R$ ${fmt(agRaw)}</b> garantidos pra esse mês — isso já cobre a sua meta de <b>R$ ${fmt(metaCheia)}</b>. O diagnóstico abaixo mostra como consolidar e ir além a partir daqui.`;
+      }else if(agendado>0){
+        elCtx.innerHTML=`Sua meta é <b>R$ ${fmt(metaCheia)}</b>. Você já tem <b>R$ ${fmt(agRaw)}</b> garantidos de serviços fechados, então falta faturar <b>R$ ${fmt(meta)}</b> — e é em cima desse valor que o diagnóstico abaixo está calculado.`;
       }else if(fatAtual>=meta&&meta>0){
         elCtx.innerHTML=`Sua meta é <b>R$ ${fmt(meta)}</b> — e os seus números já dão conta dela. O diagnóstico abaixo mostra como consolidar e crescer a partir daqui.`;
       }else{
@@ -1235,7 +1301,7 @@
   }
 
   function limparTudo(){
-    estado={meta:15000,tipos:{atend:true,ensino:true},modoContagem:'semana',objetivo:null,servicos:servPadrao()};
+    estado={meta:15000,modoMeta:'zero',agendado:0,tipos:{atend:true,ensino:true},modoContagem:'semana',objetivo:null,servicos:servPadrao()};
     try{localStorage.removeItem('maq-estado-v2');}catch(e){}
     jaAnalisou=false;
     aplicarEstado();irPara(1);
